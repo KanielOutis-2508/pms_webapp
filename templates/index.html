@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PMS Daily Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+        }
+        button {
+            background: black;
+            color: white;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>PMS Daily Calculator</h2>
+
+<form method="post">
+    <input name="opening" placeholder="Opening Meter" required>
+    <input name="closing" placeholder="Closing Meter" required>
+    <input name="price" placeholder="Price per Litre (₦)" required>
+    <input name="pos" placeholder="POS Amount (₦)" required>
+
+    <h4>LESSES (optional)</h4>
+
+    <input name="less1" placeholder="LESS 1">
+    <select name="type1">
+        <option value="cash">Cash</option>
+        <option value="litres">Litres</option>
+    </select>
+
+    <input name="less2" placeholder="LESS 2">
+    <select name="type2">
+        <option value="cash">Cash</option>
+        <option value="litres">Litres</option>
+    </select>
+
+    <input name="less3" placeholder="LESS 3">
+    <select name="type3">
+        <option value="cash">Cash</option>
+        <option value="litres">Litres</option>
+    </select>
+
+    <button type="submit">Calculate</button>
+</form>
+
+{% if result %}
+<div class="result">
+    <p>Litres Sold: {{ result.litres }} L</p>
+    <p>Total Sales: ₦{{ "{:,}".format(result.sales) }}</p>
+    <p>Total Lesses: ₦{{ "{:,}".format(result.lesses) }}</p>
+    <p>Expected Cash Flow: ₦{{ "{:,}".format(result.cash) }}</p>
+</div>
+{% endif %}
+
+</body>
+</html>
